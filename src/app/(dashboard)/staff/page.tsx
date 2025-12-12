@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { getStaff } from '@/services/staff.service'
 import { getOutlets } from '@/services/outlet.service'
 import { Button } from '@/components/ui/button'

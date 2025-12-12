@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use server'
 
 import { createSubscriptionPlan, deleteSubscriptionPlan, updateSubscriptionPlan } from '@/services/plan.service'

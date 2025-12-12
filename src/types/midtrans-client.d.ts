@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 declare module 'midtrans-client' {
   export class Snap {
     constructor(config: {

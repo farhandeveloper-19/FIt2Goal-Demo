@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // Subscription System Types
 // Types for managing outlet subscriptions and payments
 

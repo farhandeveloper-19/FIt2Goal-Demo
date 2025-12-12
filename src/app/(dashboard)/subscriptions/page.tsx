@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { getSubscriptionsByOutletId } from '@/services/subscription.service'
 import { getSubscriptionPlans } from '@/services/plan.service'
 import { getMembers } from '@/services/member.service'

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // @page-access: /plans
 import { getSubscriptionPlans } from '@/services/plan.service'
 import { AddPlanForm } from './add-plan-form'

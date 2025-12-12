@@ -1,8 +1,9 @@
-'use client'
+/* eslint-disable react-hooks/set-state-in-effect */
+"use client";
 
-import { useActionState, useState, useEffect } from 'react'
-import { createSubscription, State } from './actions'
-import { Button } from '@/components/ui/button'
+import { useActionState, useState, useEffect } from "react";
+import { createSubscription, State } from "./actions";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -11,35 +12,42 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from '@/components/ui/label'
-import { SubscriptionPlan, Member } from '@/models/types'
-import { Plus } from 'lucide-react'
+} from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { SubscriptionPlan, Member } from "@/models/types";
+import { Plus } from "lucide-react";
 
 interface AddSubscriptionFormProps {
-  outletId: string
-  plans: SubscriptionPlan[]
-  members: (Member & { outlet_name?: string })[]
+  outletId: string;
+  plans: SubscriptionPlan[];
+  members: (Member & { outlet_name?: string })[];
 }
 
-const initialState: State = { error: null, success: false }
+const initialState: State = { error: null, success: false };
 
-export function AddSubscriptionForm({ outletId, plans, members }: AddSubscriptionFormProps) {
-  const [state, formAction, isPending] = useActionState(createSubscription, initialState)
-  const [open, setOpen] = useState(false)
+export function AddSubscriptionForm({
+  outletId,
+  plans,
+  members,
+}: AddSubscriptionFormProps) {
+  const [state, formAction, isPending] = useActionState(
+    createSubscription,
+    initialState
+  );
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (state.success) {
-      setOpen(false)
+      setOpen(false);
     }
-  }, [state.success])
+  }, [state.success]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -57,7 +65,7 @@ export function AddSubscriptionForm({ outletId, plans, members }: AddSubscriptio
         </DialogHeader>
         <form action={formAction}>
           <input type="hidden" name="outlet_id" value={outletId} />
-          
+
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="member" className="text-right">
@@ -70,7 +78,7 @@ export function AddSubscriptionForm({ outletId, plans, members }: AddSubscriptio
                 <SelectContent>
                   {members.map((member) => (
                     <SelectItem key={member.id} value={member.id}>
-                      {member.name} ({member.email || 'No Email'})
+                      {member.name} ({member.email || "No Email"})
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -87,7 +95,12 @@ export function AddSubscriptionForm({ outletId, plans, members }: AddSubscriptio
                 <SelectContent>
                   {plans.map((plan) => (
                     <SelectItem key={plan.id} value={plan.id}>
-                      {plan.name} - {plan.price.toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })} ({plan.duration_days} hari)
+                      {plan.name} -{" "}
+                      {plan.price.toLocaleString("id-ID", {
+                        style: "currency",
+                        currency: "IDR",
+                      })}{" "}
+                      ({plan.duration_days} hari)
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -103,11 +116,11 @@ export function AddSubscriptionForm({ outletId, plans, members }: AddSubscriptio
 
           <DialogFooter>
             <Button type="submit" disabled={isPending}>
-              {isPending ? 'Menyimpan...' : 'Tambah Langganan'}
+              {isPending ? "Menyimpan..." : "Tambah Langganan"}
             </Button>
           </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

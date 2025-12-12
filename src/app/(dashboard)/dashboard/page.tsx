@@ -6,7 +6,7 @@ import {
 } from "@/services/transaction.service";
 import { getExpiringSubscriptions } from "@/services/subscription.service";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, DollarSign, CreditCard, Activity } from "lucide-react";
+import { Users, DollarSign, CreditCard } from "lucide-react";
 import { cookies } from "next/headers";
 import { FinanceChart } from "@/components/features/finance-chart";
 import { ExpiringMembers } from "@/components/features/expiring-members";

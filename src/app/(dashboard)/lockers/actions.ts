@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use server'
 
 import { createLocker, updateLocker, deleteLocker as deleteLockerService } from '@/services/locker.service'

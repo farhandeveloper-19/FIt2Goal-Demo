@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 'use client'
 
 import { useActionState } from 'react'
@@ -20,7 +21,7 @@ import { useEffect, useState } from 'react'
 const initialState: State = { error: null, success: false }
 
 export function AddMemberForm({ outletId }: { outletId: string }) {
-  const [state, formAction, isPending] = useActionState(addMember, initialState)
+  const [state, formAction] = useActionState(addMember, initialState)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {

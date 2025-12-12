@@ -1,55 +1,57 @@
-import { createClient } from '@/utils/supabase/server'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { format } from 'date-fns'
-import Link from 'next/link'
-import { ArrowLeft, Calendar, CreditCard, User } from 'lucide-react'
-import { notFound } from 'next/navigation'
+import { createClient } from "@/utils/supabase/server";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { format } from "date-fns";
+import Link from "next/link";
+import { ArrowLeft, Calendar, CreditCard, User } from "lucide-react";
+import { notFound } from "next/navigation";
 
 export default async function SubscriptionDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }>
+  params: Promise<{ id: string }>;
 }) {
-  const { id } = await params
-  const supabase = await createClient()
+  const { id } = await params;
+  const supabase = await createClient();
 
   // Get subscription with member and plan details
   const { data: subscription, error } = await supabase
-    .from('subscriptions')
-    .select(`
+    .from("subscriptions")
+    .select(
+      `
       *,
       members!inner(id, name, email, phone, outlet_id),
       subscription_plans(id, name, type, duration_days, price)
-    `)
-    .eq('id', id)
-    .single()
+    `
+    )
+    .eq("id", id)
+    .single();
 
   if (error || !subscription) {
-    notFound()
+    notFound();
   }
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('id-ID', {
-      style: 'currency',
-      currency: 'IDR',
+    return new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
       minimumFractionDigits: 0,
-    }).format(price)
-  }
+    }).format(price);
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active':
-        return 'bg-green-600'
-      case 'expired':
-        return 'bg-red-600'
-      case 'cancelled':
-        return 'bg-gray-600'
+      case "active":
+        return "bg-green-600";
+      case "expired":
+        return "bg-red-600";
+      case "cancelled":
+        return "bg-gray-600";
       default:
-        return ''
+        return "";
     }
-  }
+  };
 
   return (
     <div className="space-y-6">
@@ -60,10 +62,10 @@ export default async function SubscriptionDetailPage({
           </Button>
         </Link>
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Subscription Details</h2>
-          <p className="text-muted-foreground">
-            View subscription information
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight">
+            Subscription Details
+          </h2>
+          <p className="text-muted-foreground">View subscription information</p>
         </div>
       </div>
 
@@ -79,7 +81,9 @@ export default async function SubscriptionDetailPage({
           <CardContent className="space-y-4">
             <div>
               <p className="text-sm text-muted-foreground">Name</p>
-              <p className="text-lg font-semibold">{subscription.members?.name}</p>
+              <p className="text-lg font-semibold">
+                {subscription.members?.name}
+              </p>
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Email</p>
@@ -114,8 +118,10 @@ export default async function SubscriptionDetailPage({
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Status</p>
-              <Badge 
-                variant={subscription.status === 'active' ? 'default' : 'secondary'} 
+              <Badge
+                variant={
+                  subscription.status === "active" ? "default" : "secondary"
+                }
                 className={getStatusColor(subscription.status)}
               >
                 {subscription.status}
@@ -125,13 +131,13 @@ export default async function SubscriptionDetailPage({
               <div>
                 <p className="text-sm text-muted-foreground">Start Date</p>
                 <p className="text-lg font-semibold">
-                  {format(new Date(subscription.start_date), 'MMM d, yyyy')}
+                  {format(new Date(subscription.start_date), "MMM d, yyyy")}
                 </p>
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">End Date</p>
                 <p className="text-lg font-semibold">
-                  {format(new Date(subscription.end_date), 'MMM d, yyyy')}
+                  {format(new Date(subscription.end_date), "MMM d, yyyy")}
                 </p>
               </div>
             </div>
@@ -149,12 +155,14 @@ export default async function SubscriptionDetailPage({
           <CardContent className="space-y-4">
             <div>
               <p className="text-sm text-muted-foreground">Price</p>
-              <p className="text-2xl font-bold">{formatPrice(subscription.price)}</p>
+              <p className="text-2xl font-bold">
+                {formatPrice(subscription.price)}
+              </p>
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Created At</p>
               <p className="text-lg">
-                {format(new Date(subscription.created_at), 'MMM d, yyyy HH:mm')}
+                {format(new Date(subscription.created_at), "MMM d, yyyy HH:mm")}
               </p>
             </div>
           </CardContent>
@@ -192,5 +200,5 @@ export default async function SubscriptionDetailPage({
         </Card>
       </div>
     </div>
-  )
+  );
 }

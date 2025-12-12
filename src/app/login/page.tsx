@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { login, signup, signInWithGoogle } from '../auth/actions'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
